@@ -1,0 +1,33 @@
+{
+  "type": "page",
+  "title": "Store room 2",
+  "version": "1.0.1",
+  "state": { "initial": { "r": { "rh": "waiting for the sensor", "status": "", "silent": false, "fixed": "", "log": [], "rule": "", "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "museum://store-room/2", "binding": "r" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "CITY MUSEUM · TEXTILE STORE ROOM 2",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "text", "text": "{{r.rh}}",
+          "style": { "fontSize": 40, "fontWeight": "bold", "color": "#0f172a" } },
+        { "type": "text", "text": "{{r.status}}",
+          "style": { "fontSize": 18, "fontWeight": "bold", "color": "{{r.silent ? theme.color.error : theme.color.primary}}" } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Stand-in: battery runs low",
+            "onTap": { "type": "tool", "tool": "room.lowbat", "params": {} } },
+          { "type": "button", "label": "Stand-in: sensor fails",
+            "onTap": { "type": "tool", "tool": "room.fail", "params": {} } }
+        ] },
+        { "type": "text", "text": "{{r.fixed}}", "style": { "fontSize": 15, "color": "#b45309" } },
+        { "type": "box", "width": 560,
+          "child": { "type": "list", "items": "{{r.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#475569" } } } },
+        { "type": "text", "text": "{{r.rule}}", "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{r.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}
